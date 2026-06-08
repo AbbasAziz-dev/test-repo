@@ -39,7 +39,10 @@ public class ClaimServiceImpl implements ClaimService {
 
 	@Override
 	public Claim createNewClaim(Integer policyId, ClaimDto claim) {
-		Integer requestPolicyId = claim.getPolicy().getId();
+        if (claim.getPolicy() == null) {
+            claim.setPolicy(insurancePolicyService.getById(policyId));
+        }
+        Integer requestPolicyId = claim.getPolicy().getId();
 		InsurancePolicyDto policy = insurancePolicyService.getById(policyId);
 //		System.out.println(policy);
 //		Set<ClaimDto> claims = policy.getClaims();
